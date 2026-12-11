@@ -24,6 +24,30 @@
           "value": "这个猜想询问所有布尔格的序多胞体的 Ehrhart 分子多项式是否只有实根。布尔格也描述了单纯形的面格。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero ground-set size yields a singleton Boolean lattice with interval order polytope and constant numerator one. At zero dilation there is one lattice point for every size. The coefficient sum includes both endpoint degrees.",
+        "correspondence": {
+          "conclusion": "The complex evaluation condition implies vanishing of the imaginary part, which is the exact condition that every root of the numerator is real.",
+          "correspondence": "Characteristic functions preserve inclusion, bounded integer labels identify the dilated lattice points, and multiplying the Ehrhart series by its denominator gives the coefficient formula through the full dimension.",
+          "definitions": "The paper specifies the subset inclusion order, the unit-cube order polytope and the Ehrhart generating series. The target encodes those objects using finite Boolean functions, bounded integer labels and binomial convolution.",
+          "hypotheses": "There are no additional hypotheses on the size. Weak inequalities apply to every comparable pair, the dilation index is nonnegative, and a complex input needs to be a root for the final implication to apply.",
+          "reviewer": "site-review-1kAn-v2uiGddWZnpQRa3CQK9H1VLgIhL1htxipVRDPU",
+          "scope": "The target is the whole independent Boolean lattice conjecture. Nearby assertions about other posets, different polynomials, or a possible product preservation theorem are separate.",
+          "source_statement": "Conjecture Six dot Eight on page twenty-four of the third arXiv version asserts real-rootedness of the Ehrhart numerator of the Boolean lattice order polytope for every natural size."
+        },
+        "dependencies": "The correspondence uses the source definitions, its degree bound for the numerator and the binomial theorem. The frozen Lean file imports Mathlib only. Elaboration is pending server verification.",
+        "domains": "Natural sizes and dilations include zero. Coordinate indices run over the entire power set, integer labels range from zero through the dilation, and the root variable runs over all complex numbers.",
+        "evidence": {
+          "audit_sha256": "8f8285c6e9ead8933f9d5576cfa567d6e0265fc7c983e186ce66bb62f64cd8ab",
+          "owner_pull_request": 1,
+          "proposal_sha256": "317b403c70c5821eef9b5f20d30bf83d35db74dadf467550ac177d0eaa3c1952"
+        },
+        "nonvacuity": "The all-zero labeling belongs to each finite counting subtype and uniquely contributes at zero dilation. The numerator therefore has constant term one, and the size-two numerator has a genuine real root.",
+        "preparer": "site-publication-83815b28c877b4a27e46284fbb6acd33dc0466f2",
+        "reviewer": "site-review-1kAn-v2uiGddWZnpQRa3CQK9H1VLgIhL1htxipVRDPU",
+        "source_sha256": "fa95bc8c6dd3ccbeb39133e5342a43ac7936a5c03c4c7705b3762895946881f1",
+        "target_digest": "f187b38274779ebf25310782e070e2bc7bd01e4327ff533e83d97daf17dca9a9"
+      },
       "source": {
         "authors": [
           "Teemu Lundström",
@@ -35,7 +59,7 @@
         "revision": "83815b28c877b4a27e46284fbb6acd33dc0466f2",
         "sha256": "fa95bc8c6dd3ccbeb39133e5342a43ac7936a5c03c4c7705b3762895946881f1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f187b38274779ebf25310782e070e2bc7bd01e4327ff533e83d97daf17dca9a9"
     }
   }

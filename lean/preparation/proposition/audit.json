@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At size zero the characteristic function on an empty ground set is unique. Its power set has one element, represented by that function.",
+      "clause": "boolean_scope",
+      "conclusion": "The index type represents precisely the Boolean lattice on the stated ground set, with the same order direction as the paper.",
+      "definitions": "A function from the ground set to Boolean values is the characteristic function of one subset. Pointwise implication on true values is inclusion.",
+      "dependencies": "The function and subtype encoding uses Mathlib core data types. No independently postulated Boolean lattice or choice of labeling is required.",
+      "hypotheses": "There is no positivity or rank restriction on the size, and the ground set is finite by construction for each natural argument.",
+      "nonvacuity": "Each finite function space is inhabited by the characteristic function of the empty subset, even when the ground set is empty.",
+      "quantifiers": "The outer quantifier runs over every natural size. A second universal quantifier in the subtype tests all ordered pairs of subsets.",
+      "scope_and_credit": "Lundström and Saud Maia Leite specify the Boolean lattice and the universal natural-number scope on page twenty-four of version three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of coordinates is permitted, including equal endpoints. At dilation zero all coordinates must be zero, which respects every inclusion.",
+      "clause": "order_polytope",
+      "conclusion": "Rescaling for positive dilation identifies the tuples with the integer points of the corresponding dilated order polytope.",
+      "definitions": "The unit-interval order polytope is encoded through its dilated integer coordinates. The values of each finite coordinate are indexed from zero to the dilation.",
+      "dependencies": "The coordinate correspondence uses only finite integer ranges and the weak inequalities. No strict order or additional geometric predicate is imposed.",
+      "hypotheses": "The subtype accepts a tuple precisely when all weak inequalities along inclusion hold, with the same orientation as the source definition.",
+      "nonvacuity": "The constant zero vector satisfies all comparisons at every dilation, so imposing the subtype conditions never creates an empty set.",
+      "quantifiers": "Every pair of coordinate indices is tested, and weak comparison is required at every inclusion of the first subset in the second.",
+      "scope_and_credit": "Section Two gives the general order-polytope definition. The coordinate index set is specialized to the authors’ Boolean lattice on page twenty-four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size zero the exponent gives dimension one, which agrees with the interval obtained from the singleton Boolean lattice.",
+      "clause": "dimension",
+      "conclusion": "Two raised to the natural size is the correct full dimension and supplies the shift by one in the Ehrhart series denominator.",
+      "definitions": "The finite set of Boolean characteristic functions has two choices for each ground-set element. The source gives dimension equal to the number of coordinates.",
+      "dependencies": "The count of characteristic functions supplies the exponent. The paper’s full-dimensionality statement justifies using that count as dimension.",
+      "hypotheses": "The dimension formula applies because the order polytope of any finite poset is full-dimensional in its coordinate space.",
+      "nonvacuity": "There is a coordinate indexed by the empty subset for every size, including zero. The dimension is always positive.",
+      "quantifiers": "For each natural size, the dimension is computed from the full size of its subset indexing set.",
+      "scope_and_credit": "The dimension statement is standard order-polytope background recalled in Section Two, specialized to the Boolean lattice by the source definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dilation zero the all-zero integer point is unique. This recovers the initial one that the paper writes separately in its series.",
+      "clause": "dilation_count",
+      "conclusion": "Taking the natural cardinality counts each lattice point exactly once and recovers the Ehrhart coefficient of the formal series at that dilation.",
+      "definitions": "Values in the finite interval have integer representatives from zero through the dilation, and the ambient coordinate lattice is indexed by the subsets.",
+      "dependencies": "Natural cardinality depends only on the finite subtype. No counting oracle, empirical sample, or extra integrality assumption appears in the target.",
+      "hypotheses": "The tuple belongs to the subtype exactly when it satisfies the weak order constraints of the dilated polytope. The subtype is finite.",
+      "nonvacuity": "The all-zero vector witnesses a lattice point for each dilation, and all coordinate ranges are finite so the cardinality is the actual finite count.",
+      "quantifiers": "For every natural dilation and every chosen ground-set size, the count ranges over all tuples with one coordinate per subset.",
+      "scope_and_credit": "The Ehrhart counting convention comes from Section Two and is applied here specifically to the Boolean order polytopes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-zero coefficient is one. The highest allowed index is included, and the inner bounds ensure natural subtraction is exact.",
+      "clause": "ehrhart_numerator",
+      "conclusion": "Multiplying the formal generating series by the denominator produces precisely the polynomial assembled from constant coefficients times the stated variable powers.",
+      "definitions": "The signed binomial coefficient is the corresponding coefficient of the stated denominator. Its convolution with the counts gives the numerator coefficient.",
+      "dependencies": "The finite expression relies on the binomial theorem and the defining series identity. The target does not assume any factorization or root location.",
+      "hypotheses": "The polytope is a lattice polytope of the computed dimension, so the stated degree bound makes the finite sum exact.",
+      "nonvacuity": "The numerator has constant coefficient one for every size, so the complex polynomial in the assertion cannot be identically zero.",
+      "quantifiers": "The outer finite sum enumerates degree indices from zero through the dimension. The inner sum enumerates indices from zero through the degree index.",
+      "scope_and_credit": "The construction uses the Ehrhart numerator defined in Section Two. It does not substitute a face polynomial or an ordinary Ehrhart polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size zero the numerator is one and the root implication has no antecedent witness. This degenerate instance is covered by the universal statement.",
+      "clause": "real_rootedness",
+      "conclusion": "Every complex root has zero imaginary part, matching the positive real-rootedness assertion in the conjecture.",
+      "definitions": "The numerator is evaluated as a complex polynomial with real integer coefficients. A complex value belongs to the real axis exactly when its imaginary part is zero.",
+      "dependencies": "The root clause uses complex evaluation and the imaginary component. It relies on the earlier definition of the numerator, without any real-rootedness assumption.",
+      "hypotheses": "The antecedent is evaluation to zero. There is no positivity, simplicity, or multiplicity condition on a root.",
+      "nonvacuity": "The constant term is one. At size two the numerator is one plus the indeterminate, so the root condition can apply beyond the constant cases.",
+      "quantifiers": "For each natural size and for every complex number, the final implication tests whether that number is a root.",
+      "scope_and_credit": "This clause records the conjecture of Lundström and Saud Maia Leite. Their preceding product preservation conditional and the separate crown results are out of scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "317b403c70c5821eef9b5f20d30bf83d35db74dadf467550ac177d0eaa3c1952",
+  "repository": "lean4human/L4H-20261211-092844-39F1-BooleanLatticeOrderPolytopeEhrhartNumeratorRealRootedness",
+  "reviewer_operation": "site-review-1kAn-v2uiGddWZnpQRa3CQK9H1VLgIhL1htxipVRDPU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page twenty-four of the fixed third version supplies the Boolean inclusion order and the entire universal real-rootedness statement. Section Two supplies the unit-cube inequalities, full dimension, dilated lattice-point count and generating series with the complete numerator. The six anchored clauses account for these conditions and the complex-root implication. Neither the adjacent vector-description question nor the sufficient product-preservation conditional occurs as a hypothesis of this conjecture. Both frozen source files match the registered target coordinates.",
+  "source_digest": "fa95bc8c6dd3ccbeb39133e5342a43ac7936a5c03c4c7705b3762895946881f1",
+  "target_id": "proposition"
+}

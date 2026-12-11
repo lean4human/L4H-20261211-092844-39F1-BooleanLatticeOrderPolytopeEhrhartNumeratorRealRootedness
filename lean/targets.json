@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-092844-39F1-BooleanLatticeOrderPolytopeEhrhartNumeratorRealRootedness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every $n\\in\\mathbb{N}=\\{0,1,2,\\ldots\\}$, let $B_n$ be the Boolean lattice of all subsets of $[n]=\\{1,\\ldots,n\\}$, ordered by inclusion, with $[0]=\\varnothing$. Let $O(B_n)$ be its order polytope. The conjecture asserts that its Ehrhart numerator $h^*(O(B_n),t)$ has only real roots. In other words,\n$$\n\\forall n\\in\\mathbb{N},\\ \\forall z\\in\\mathbb{C},\\qquad\nh^*(O(B_n),z)=0\\ \\Longrightarrow\\ \\operatorname{Im}(z)=0.\n$$",
+          "title": "Real-rootedness of Ehrhart numerators for Boolean lattice order polytopes",
+          "value": "The conjecture asks whether Ehrhart numerators for the order polytopes of all Boolean lattices have only real roots. Boolean lattices also describe the face lattices of simplices."
+        },
+        "zh": {
+          "statement": "对每个 $n\\in\\mathbb{N}=\\{0,1,2,\\ldots\\}$，令 $B_n$ 为 $[n]=\\{1,\\ldots,n\\}$ 的所有子集按包含关系构成的布尔格，约定 $[0]=\\varnothing$。令 $O(B_n)$ 为它的序多胞体。猜想断言其 Ehrhart 分子多项式 $h^*(O(B_n),t)$ 只有实根，即\n$$\n\\forall n\\in\\mathbb{N},\\ \\forall z\\in\\mathbb{C},\\qquad\nh^*(O(B_n),z)=0\\ \\Longrightarrow\\ \\operatorname{Im}(z)=0.\n$$",
+          "title": "布尔格序多胞体的 Ehrhart 分子多项式的实根性",
+          "value": "这个猜想询问所有布尔格的序多胞体的 Ehrhart 分子多项式是否只有实根。布尔格也描述了单纯形的面格。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Teemu Lundström",
+          "Leonardo Saud Maia Leite"
+        ],
+        "locator": "Conjecture Six dot Eight in Section Six, on page twenty-four. The definitions of the Ehrhart numerator and the order polytope are in Section Two on pages three and four.",
+        "path": "README.md",
+        "prior_credit": "Teemu Lundström and Leonardo Saud Maia Leite posed this conjecture in Order polytopes of crown posets.",
+        "revision": "83815b28c877b4a27e46284fbb6acd33dc0466f2",
+        "sha256": "fa95bc8c6dd3ccbeb39133e5342a43ac7936a5c03c4c7705b3762895946881f1"
+      },
+      "state": "preparing",
+      "target_digest": "f187b38274779ebf25310782e070e2bc7bd01e4327ff533e83d97daf17dca9a9"
+    }
+  }
 }

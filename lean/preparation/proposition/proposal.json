@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $n\\in\\mathbb{N}=\\{0,1,2,\\ldots\\}$, let $B_n$ be the Boolean lattice of all subsets of $[n]=\\{1,\\ldots,n\\}$, ordered by inclusion, with $[0]=\\varnothing$.",
+      "id": "boolean_scope",
+      "lean_fragment": "  ∀ n : ℕ,\n    let latticePointCount : ℕ → ℕ := fun m =>\n      Nat.card {x : (Fin n → Bool) → Fin (m + 1) //\n        ∀ A B : Fin n → Bool,\n          (∀ i : Fin n, A i = true → B i = true) →\n            (x A).val ≤ (x B).val}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In coordinates indexed by the subsets of $[n]$, the order polytope is\n$$\nO(B_n)=\\bigl\\{x\\in[0,1]^{B_n}\\mid x_A\\le x_B\\text{ whenever }A\\subseteq B\\bigr\\}.\n$$",
+      "id": "order_polytope",
+      "lean_fragment": "      Nat.card {x : (Fin n → Bool) → Fin (m + 1) //\n        ∀ A B : Fin n → Bool,\n          (∀ i : Fin n, A i = true → B i = true) →\n            (x A).val ≤ (x B).val}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This lattice polytope has dimension $d=|B_n|=2^n$.",
+      "id": "dimension",
+      "lean_fragment": "  ∀ n : ℕ,\n    let latticePointCount : ℕ → ℕ := fun m =>\n      Nat.card {x : (Fin n → Bool) → Fin (m + 1) //\n        ∀ A B : Fin n → Bool,\n          (∀ i : Fin n, A i = true → B i = true) →\n            (x A).val ≤ (x B).val}\n    let d : ℕ := 2 ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $m\\ge 0$, let $L_n(m)=\\#\\bigl(mO(B_n)\\cap\\mathbb{Z}^{B_n}\\bigr)$.",
+      "id": "dilation_count",
+      "lean_fragment": "    let latticePointCount : ℕ → ℕ := fun m =>\n      Nat.card {x : (Fin n → Bool) → Fin (m + 1) //\n        ∀ A B : Fin n → Bool,\n          (∀ i : Fin n, A i = true → B i = true) →\n            (x A).val ≤ (x B).val}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Ehrhart numerator is the polynomial of degree at most $d$ defined by the identity of formal power series\n$$\n\\sum_{m\\ge 0} L_n(m)t^m=\\frac{h^*(O(B_n),t)}{(1-t)^{d+1}}.\n$$",
+      "id": "ehrhart_numerator",
+      "lean_fragment": "    let d : ℕ := 2 ^ n\n    let hStar : Polynomial ℂ :=\n      Finset.sum (Finset.range (d + 1)) fun k =>\n        Polynomial.C\n          (Finset.sum (Finset.range (k + 1)) fun j =>\n            (-1 : ℂ) ^ j * (Nat.choose (d + 1) j : ℂ) *\n              (latticePointCount (k - j) : ℂ)) *\n          Polynomial.X ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\forall n\\in\\mathbb{N},\\ \\forall z\\in\\mathbb{C},\\qquad\nh^*(O(B_n),z)=0\\ \\Longrightarrow\\ \\operatorname{Im}(z)=0.\n$$",
+      "id": "real_rootedness",
+      "lean_fragment": "    let hStar : Polynomial ℂ :=\n      Finset.sum (Finset.range (d + 1)) fun k =>\n        Polynomial.C\n          (Finset.sum (Finset.range (k + 1)) fun j =>\n            (-1 : ℂ) ^ j * (Nat.choose (d + 1) j : ℂ) *\n              (latticePointCount (k - j) : ℂ)) *\n          Polynomial.X ^ k\n    ∀ z : ℂ, hStar.eval z = 0 → z.im = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-83815b28c877b4a27e46284fbb6acd33dc0466f2",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the Ehrhart numerator through counts of weakly order-preserving integer labels and asks whether every complex root has zero imaginary part at every natural size.",
+      "credit": "Teemu Lundström and Leonardo Saud Maia Leite pose this conjecture in Order polytopes of crown posets, on page twenty-four of the third arXiv version.",
+      "motivation": "Boolean lattices are repeated products of the two-element chain and occur as the face lattices of simplices. This conjecture asks whether the Ehrhart numerator has only real roots throughout that family.",
+      "statement": "For every $n\\in\\mathbb{N}=\\{0,1,2,\\ldots\\}$, let $B_n$ be the Boolean lattice of all subsets of $[n]=\\{1,\\ldots,n\\}$, ordered by inclusion, with $[0]=\\varnothing$. Let $O(B_n)$ be its order polytope. The conjecture asserts that its Ehrhart numerator $h^*(O(B_n),t)$ has only real roots. In other words,\n$$\n\\forall n\\in\\mathbb{N},\\ \\forall z\\in\\mathbb{C},\\qquad\nh^*(O(B_n),z)=0\\ \\Longrightarrow\\ \\operatorname{Im}(z)=0.\n$$",
+      "title": "Real-rootedness of Ehrhart numerators for Boolean lattice order polytopes"
+    },
+    "zh": {
+      "contribution": "形式目标对弱保序的整数标号计数，据此计算 Ehrhart 分子多项式，并断言对每个自然数尺寸，每个复根的虚部都为零。",
+      "credit": "Teemu Lundström 和 Leonardo Saud Maia Leite 在《冠形偏序集的序多胞体》第三版第二十四页提出这一猜想。",
+      "motivation": "布尔格可以由二元链反复作直积得到，也出现在单纯形的面格中。原作者询问整个布尔格族的序多胞体是否都具有只有实根的 Ehrhart 分子多项式。",
+      "statement": "对每个 $n\\in\\mathbb{N}=\\{0,1,2,\\ldots\\}$，令 $B_n$ 为 $[n]=\\{1,\\ldots,n\\}$ 的所有子集按包含关系构成的布尔格，约定 $[0]=\\varnothing$。令 $O(B_n)$ 为它的序多胞体。猜想断言其 Ehrhart 分子多项式 $h^*(O(B_n),t)$ 只有实根，即\n$$\n\\forall n\\in\\mathbb{N},\\ \\forall z\\in\\mathbb{C},\\qquad\nh^*(O(B_n),z)=0\\ \\Longrightarrow\\ \\operatorname{Im}(z)=0.\n$$",
+      "title": "布尔格序多胞体的 Ehrhart 分子多项式的实根性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-092844-39F1-BooleanLatticeOrderPolytopeEhrhartNumeratorRealRootedness",
+  "review_scope": {
+    "boundary_cases": "The zero ground-set size yields a singleton Boolean lattice with interval order polytope and constant numerator one. At zero dilation there is one lattice point for every size. The coefficient sum includes both endpoint degrees.",
+    "correspondence": {
+      "conclusion": "The complex evaluation condition implies vanishing of the imaginary part, which is the exact condition that every root of the numerator is real.",
+      "correspondence": "Characteristic functions preserve inclusion, bounded integer labels identify the dilated lattice points, and multiplying the Ehrhart series by its denominator gives the coefficient formula through the full dimension.",
+      "definitions": "The paper specifies the subset inclusion order, the unit-cube order polytope and the Ehrhart generating series. The target encodes those objects using finite Boolean functions, bounded integer labels and binomial convolution.",
+      "hypotheses": "There are no additional hypotheses on the size. Weak inequalities apply to every comparable pair, the dilation index is nonnegative, and a complex input needs to be a root for the final implication to apply.",
+      "reviewer": "site-review-1kAn-v2uiGddWZnpQRa3CQK9H1VLgIhL1htxipVRDPU",
+      "scope": "The target is the whole independent Boolean lattice conjecture. Nearby assertions about other posets, different polynomials, or a possible product preservation theorem are separate.",
+      "source_statement": "Conjecture Six dot Eight on page twenty-four of the third arXiv version asserts real-rootedness of the Ehrhart numerator of the Boolean lattice order polytope for every natural size."
+    },
+    "dependencies": "The correspondence uses the source definitions, its degree bound for the numerator and the binomial theorem. The frozen Lean file imports Mathlib only. Elaboration is pending server verification.",
+    "domains": "Natural sizes and dilations include zero. Coordinate indices run over the entire power set, integer labels range from zero through the dilation, and the root variable runs over all complex numbers.",
+    "nonvacuity": "The all-zero labeling belongs to each finite counting subtype and uniquely contributes at zero dilation. The numerator therefore has constant term one, and the size-two numerator has a genuine real root.",
+    "preparer": "site-publication-83815b28c877b4a27e46284fbb6acd33dc0466f2",
+    "reviewer": "site-review-1kAn-v2uiGddWZnpQRa3CQK9H1VLgIhL1htxipVRDPU",
+    "source_sha256": "fa95bc8c6dd3ccbeb39133e5342a43ac7936a5c03c4c7705b3762895946881f1",
+    "target_digest": "f187b38274779ebf25310782e070e2bc7bd01e4327ff533e83d97daf17dca9a9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Teemu Lundström",
+      "Leonardo Saud Maia Leite"
+    ],
+    "locator": "Conjecture Six dot Eight in Section Six, on page twenty-four. The definitions of the Ehrhart numerator and the order polytope are in Section Two on pages three and four.",
+    "path": "README.md",
+    "prior_credit": "Teemu Lundström and Leonardo Saud Maia Leite posed this conjecture in Order polytopes of crown posets.",
+    "revision": "83815b28c877b4a27e46284fbb6acd33dc0466f2",
+    "sha256": "fa95bc8c6dd3ccbeb39133e5342a43ac7936a5c03c4c7705b3762895946881f1"
+  },
+  "source_digest": "fa95bc8c6dd3ccbeb39133e5342a43ac7936a5c03c4c7705b3762895946881f1",
+  "sources": {
+    "README.md": {
+      "sha256": "fa95bc8c6dd3ccbeb39133e5342a43ac7936a5c03c4c7705b3762895946881f1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    let latticePointCount : ℕ → ℕ := fun m =>\n      Nat.card {x : (Fin n → Bool) → Fin (m + 1) //\n        ∀ A B : Fin n → Bool,\n          (∀ i : Fin n, A i = true → B i = true) →\n            (x A).val ≤ (x B).val}\n    let d : ℕ := 2 ^ n\n    let hStar : Polynomial ℂ :=\n      Finset.sum (Finset.range (d + 1)) fun k =>\n        Polynomial.C\n          (Finset.sum (Finset.range (k + 1)) fun j =>\n            (-1 : ℂ) ^ j * (Nat.choose (d + 1) j : ℂ) *\n              (latticePointCount (k - j) : ℂ)) *\n          Polynomial.X ^ k\n    ∀ z : ℂ, hStar.eval z = 0 → z.im = 0\n",
+    "state": "preparing",
+    "target_digest": "f187b38274779ebf25310782e070e2bc7bd01e4327ff533e83d97daf17dca9a9"
+  },
+  "target_id": "proposition"
+}
